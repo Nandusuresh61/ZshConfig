@@ -1,0 +1,84 @@
+# -----------------------------
+# OH MY ZSH
+# -----------------------------
+
+export ZSH="$HOME/.oh-my-zsh"
+
+# Theme (used by oh-my-zsh internally)
+ZSH_THEME="robbyrussell"
+
+# Plugins
+plugins=(git node npm pnpm)
+
+# Load Oh My Zsh
+source $ZSH/oh-my-zsh.sh
+
+
+# -----------------------------
+# STARSHIP PROMPT
+# -----------------------------
+
+eval "$(starship init zsh)"
+
+
+# -----------------------------
+# HISTORY SETTINGS
+# -----------------------------
+
+HISTSIZE=10000
+SAVEHIST=10000
+HISTFILE=~/.zsh_history
+
+setopt appendhistory
+setopt sharehistory
+setopt hist_ignore_dups
+setopt hist_ignore_space
+
+
+# -----------------------------
+# ALIASES
+# -----------------------------
+
+alias ll="ls -la"
+alias cls="clear"
+alias ..="cd .."
+alias ...="cd ../.."
+
+# Better ls
+alias ls="ls --color=auto"
+
+
+# -----------------------------
+# GIT SHORTCUTS
+# -----------------------------
+
+alias gs="git status"
+alias ga="git add ."
+alias gc="git commit -m"
+alias gp="git push"
+alias gl="git log --oneline --graph --decorate"
+
+
+# -----------------------------
+# NODE / PNPM SHORTCUTS
+# -----------------------------
+
+alias dev="pnpm dev"
+alias build="pnpm build"
+alias start="pnpm start"
+
+
+# -----------------------------
+# PATH
+# -----------------------------
+
+export PATH="$HOME/.local/bin:$HOME/bin:$PATH"
+
+
+# -----------------------------
+# NVM (NODE VERSION MANAGER)
+# -----------------------------
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
